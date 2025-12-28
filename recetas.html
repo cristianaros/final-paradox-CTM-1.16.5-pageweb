@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas - Final Paradox</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📜</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cascadia Code', 'Courier New', monospace;
+        }
+        
+        h1, h2, .wool-badge {
+            font-family: 'Minecraft', sans-serif !important;
+        }
+        
+        body {
+            min-height: 100vh;
+            padding-bottom: 50px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 100%);
+            color: #e0e0e0;
+        }
+        
+        .container {
+            padding-top: 30px;
+        }
+        
+        .btn-back {
+            margin-bottom: 20px;
+            background-color: #2d3748;
+            border-color: #667eea;
+            color: #f7fafc;
+        }
+        
+        .recipe-card {
+            margin-bottom: 20px;
+            border: 3px solid;
+            transition: all 0.3s;
+            background-color: rgba(30, 30, 50, 0.95);
+            border-color: #4a5568;
+            color: #e0e0e0;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .wool-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .item-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .item-list li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            background-color: rgba(102, 126, 234, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .item-list li:hover {
+            background-color: rgba(102, 126, 234, 0.3);
+        }
+        
+        .recipe-materials {
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .material-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .recipe-arrow {
+            color: #667eea;
+            font-size: 28px;
+            margin: 10px 0;
+            display: block;
+            text-align: center;
+        }
+        
+        .recipe-result {
+            font-weight: bold;
+            color: #b794f4;
+            display: block;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="btn btn-back btn-lg" onclick="window.location.href='index.html'">← Volver al Menu</button>
+        
+        <h1 class="text-center display-4">📜 Recetas de Forja</h1>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #f0f0f0; color: #333;">Lana Blanca</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #e0e0e0; color: #222;">Filo Petroo Erosionado</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #e0e0e0; color: #222;">Vendaval Embotellado</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ Cortavientos</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ff8c00; color: #fff;">Lana Naranja</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🏹
+                                    <span class="material-tag" style="background-color: #ff8c00; color: #fff;">Panal Infestado</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff8c00; color: #fff;">Cuerda Pegajosa</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🏹 Gran Arco de la Reina Abeja</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #9b59d0; color: #fff;">Lana Morada</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #9b59d0; color: #fff;">Madera Arqueada</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #9b59d0; color: #fff;">Punta Metalica</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ Punta Estigia</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🪃
+                                    <span class="material-tag" style="background-color: #9b59d0; color: #fff;">Bamboo Cortante</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #9b59d0; color: #fff;">Tela Resistente a Cortes</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🪃 Bamboomerang</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ff00ff; color: #fff;">Lana Magenta</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    👢
+                                    <span class="material-tag" style="background-color: #ff00ff; color: #fff;">Mineral Mucoso</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff00ff; color: #fff;">Mucosidad Rebotante</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">👢 Las Rebotas</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🔨
+                                    <span class="material-tag" style="background-color: #ff00ff; color: #fff;">Mango Sacro</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff00ff; color: #fff;">Restos Metalicos Resplandecientes</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔨 Martillo del Ultimo Paladin</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🎫
+                                    <span class="material-tag" style="background-color: #ff00ff; color: #fff;">Insignia de Contrabando Oxidada</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff00ff; color: #fff;">Bicarbonato de Sodio</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🎫 Insignia de Contrabando Premium</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #87ceeb; color: #333;">Lana Azul Cielo</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🗡️
+                                    <span class="material-tag" style="background-color: #87ceeb; color: #000;">Hojas Gemelas</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #87ceeb; color: #000;">Palo Largo de Madera Ligera</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🗡️ Dagas Sanguinarias</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ffff00; color: #333;">Lana Amarilla</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🏹
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Madera Inflamable</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Hongo Explosivo</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🏹 Gran Arco Repulsor</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🔨
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Lingote Ingravido</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Minimundo Colapsado</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔨 Martillo de Extincion Cosmica</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🛡️
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Agua Purificadora</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Madera Maldita</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🛡️ Escudo Sacro</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🦺
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Bobina Recombinadora</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ffff00; color: #000;">Coraza Descargada de Ectron</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🦺 Coraza de Ectron</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #32cd32; color: #fff;">Lana Verde Lima</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🏹
+                                    <span class="material-tag" style="background-color: #32cd32; color: #fff;">Ballesta Inyectora Descargada</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #32cd32; color: #fff;">Cargador Polimorfico</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🏹 Inyector Polimorfico</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    👢
+                                    <span class="material-tag" style="background-color: #32cd32; color: #fff;">Punteras Deslustradas</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #32cd32; color: #fff;">Acero Valyrio</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">👢 Punteras de Acero Valyrio</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ffb6c1; color: #333;">Lana Rosa</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #ffb6c1; color: #000;">Cristal Devorador de Almas</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ffb6c1; color: #000;">Mineral del Terror</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ Filo Exanime</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #ffb6c1; color: #000;">Espada Mordisqueada</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ffb6c1; color: #000;">Hoja Glaivora Astillada</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ Glaivorus, La Devoradora de Hojas</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #808080; color: #fff;">Lana Gris</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    👢
+                                    <span class="material-tag" style="background-color: #808080; color: #fff;">Habitos de Celador del Tiempo</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #808080; color: #fff;">Pasaepocas averiado de Eo'Thar</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">👢 Pasos de Eo'Thar</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🪓
+                                    <span class="material-tag" style="background-color: #808080; color: #fff;">Corazon Tiranico</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #808080; color: #fff;">Hacha Decapitadora Malgastada</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🪓 Decapitadora Tiranica</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🔱
+                                    <span class="material-tag" style="background-color: #808080; color: #fff;">Ingrediente OMEGA</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #808080; color: #fff;">Beta-Tridente</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔱 Omegatridente de Koyomi</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #d3d3d3; color: #333;">Lana Gris Claro</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🔨
+                                    <span class="material-tag" style="background-color: #d3d3d3; color: #000;">Niscalo Electrificado</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #d3d3d3; color: #000;">Super Superconductor</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔨 Electromartillo de Alta Tension</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🦺
+                                    <span class="material-tag" style="background-color: #d3d3d3; color: #000;">Armadura Destrozada de Aheris</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #d3d3d3; color: #000;">Chispa de Esperanza</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🦺 Ultimo Aliento de Esperanza</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #00ffff; color: #333;">Lana Cyan</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🔪
+                                    <span class="material-tag" style="background-color: #00ffff; color: #000;">Cosecha Espectral</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #00ffff; color: #000;">Azada Segadora Rauda</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔪 La Cosechadora</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🛡️
+                                    <span class="material-tag" style="background-color: #00ffff; color: #000;">Amatista Silenciosa</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #00ffff; color: #000;">Circon Resonante</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🛡️ Escudo de Amatista Resonante</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #00ffff; color: #000;">Filacteria de Tacheoros</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #00ffff; color: #000;">Filo de Doblegacion</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ La Partealmas de Tacheoros</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #8b4513; color: #fff;">Lana Marron</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    <span class="material-tag" style="background-color: #8b4513; color: #fff;">Garfio Afilado Estable</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #8b4513; color: #fff;">Cadena Extensible</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🎣 Gran Gancho del Maestro Ninja</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    <span class="material-tag" style="background-color: #8b4513; color: #fff;">Pico Amigable</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #8b4513; color: #fff;">Anima</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🪃 El Picomerang!</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    <span class="material-tag" style="background-color: #8b4513; color: #fff;">Legendario Arco de Kalamed</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #8b4513; color: #fff;">Pluma del Dragon del Trueno</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🏹 Arco-Trueno de Kalamed</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #0000ff; color: #fff;">Lana Azul</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🛡️
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Egida Olvidada por el Tiempo</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Rosa de Espinas Sombrias</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🛡️ Egida del Caballero de Espinas</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Esquirla Geometrica Arcana</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Vara Maestra de Gariheuz</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ Korovalis, Hojarcana Maestra</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Esquirla Profana Thar</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Nucleo Angular Sombrio</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ Thadernis, Hojarcana Profana</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    👢
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Escama Helada</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #0000ff; color: #fff;">Metal Etelino</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">👢 Grebas de Escamas Escarchadas</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #008000; color: #fff;">Lana Verde</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🛡️
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Microprocesador Matricial</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Carroceria de Terracechador</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🛡️ Matriz de Defensa Adaptada</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🏹
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Arbalesta de Lluvias</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Polea de Torsion Firme</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🏹 Arbalesta Pesada</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🔨
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Tallo perdido</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Fragmento de Calabaza</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔨 La Maza Calabaza</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🔱
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Omega Tridente de Koyomi</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #008000; color: #fff;">Punta de Mithril</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔱 Omegatridente Reforjado</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card recipe-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ff0000; color: #fff;">Lana Roja</span>
+                        <ul class="item-list">
+                            <li>
+                                <div class="recipe-materials">
+                                    🔨
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Roca Erosionada por la Batalla</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Granito Estigio</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🔨 Crearruinas</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🏹
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Restos de Drathira</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Llama Apocaliptica</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🏹 Drathira, lluvia del apocalipsis</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    ⚔️
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Cadenas Inquebrantables</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Cuchilla Implacable</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">⚔️ Cercenadora Implacable</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🏹
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Rocio Equinoccial</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Ojo de Aphira</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🏹 Lamento de Aphira</div>
+                            </li>
+                            <li>
+                                <div class="recipe-materials">
+                                    🦺
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Lente de Enfoque Letal</span>
+                                    +
+                                    <span class="material-tag" style="background-color: #ff0000; color: #fff;">Armadura Hueca</span>
+                                </div>
+                                <span class="recipe-arrow">↓</span>
+                                <div class="recipe-result">🦺 Armadura del vacio</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 10px 0; margin-top: 50px; border-top: 2px solid rgba(102, 126, 234, 0.3);">
+        <p style="margin: 0; opacity: 0.8; font-size: 0.85rem;">© Cristian Aros 2025</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

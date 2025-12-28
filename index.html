@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Paradox - Menú Principal</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏔️</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cascadia Code', 'Courier New', monospace;
+        }
+        
+        h1, h2, .subtitle {
+            font-family: 'Minecraft', sans-serif !important;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 100%);
+            color: #e0e0e0;
+        }
+        
+        .container {
+            padding-top: 120px;
+        }
+        
+        .card {
+            transition: all 0.3s;
+            border: 3px solid;
+            cursor: pointer;
+            background-color: rgba(30, 30, 50, 0.9);
+            border-color: #4a5568;
+            color: #e0e0e0;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: #667eea;
+        }
+        
+        h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .version-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .version-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+                .note-box {
+            border: 3px solid;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            background-color: rgba(30, 30, 50, 0.9);
+            border-color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-3">FINAL PARADOX</h1>
+            <p class="subtitle">(JUGAR EN VERSION 1.16.5 IMPORTANTE)</p>
+            
+            <div class="note-box" onclick="window.location.href='https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/maps/3166897-ctm-final-paradox-map-release-english-espanol-1'" style="cursor: pointer;">
+            <strong>M  A  P  A    C  T  M  |  F  I  N  A  L    P  A  R  A  D  O  X</strong>
+        </div>
+</div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100" onclick="window.location.href='recetas.html'">
+                    <div class="card-body text-center p-5">
+                        <div class="card-icon">📜</div>
+                        <h2 class="card-title">Recetas</h2>
+                        <p class="card-text">Descubre las combinaciones para crear items forjados</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100" onclick="window.location.href='items-forjados.html'">
+                    <div class="card-body text-center p-5">
+                        <div class="card-icon">⚔️</div>
+                        <h2 class="card-title">Items Forjados</h2>
+                        <p class="card-text">Lista completa de items por lana completada</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100" onclick="window.location.href='comandos.html'">
+                    <div class="card-body text-center p-5">
+                        <div class="card-icon">⌨️💻</div>
+                        <h2 class="card-title">Comandos</h2>
+                        <p class="card-text">Comandos para teletransportarse a los materiales de la for</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 10px 0; margin-top: 200px; border-top: 2px solid rgba(102, 126, 234, 0.3);">
+        <p style="margin: 0; opacity: 0.8; font-size: 0.85rem;">
+            © Cristian Aros 2025 | 
+            <a href="https://github.com/cristianaros" target="_blank" style="color: #667eea; text-decoration: none; margin-left: 10px;">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" style="vertical-align: middle;">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+                GitHub
+            </a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

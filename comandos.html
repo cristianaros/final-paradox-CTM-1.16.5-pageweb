@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comandos - Final Paradox</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌨️💻</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cascadia Code', 'Courier New', monospace;
+        }
+        
+        h1, h2, .wool-badge {
+            font-family: 'Minecraft', sans-serif !important;
+        }
+        
+        body {
+            min-height: 100vh;
+            padding-bottom: 50px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 100%);
+            color: #e0e0e0;
+        }
+        
+        .container {
+            padding-top: 30px;
+        }
+        
+        .btn-back {
+            margin-bottom: 20px;
+            background-color: #2d3748;
+            border-color: #667eea;
+            color: #f7fafc;
+        }
+        
+        .command-card {
+            margin-bottom: 20px;
+            border: 3px solid;
+            transition: all 0.3s;
+            background-color: rgba(30, 30, 50, 0.95);
+            border-color: #4a5568;
+            color: #e0e0e0;
+        }
+        
+        .command-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .wool-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .tp-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tp-list li {
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            background-color: rgba(102, 126, 234, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .tp-list li:hover {
+            transform: translateX(5px);
+            background-color: rgba(102, 126, 234, 0.3);
+        }
+        
+        .item-name {
+            font-weight: normal;
+            flex: 1;
+        }
+        
+        .tp-command {
+            font-family: 'Courier New', monospace;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 0.95rem;
+            color: #00ff41;
+            font-weight: bold;
+            transition: all 0.2s;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+        }
+        
+        .tp-command:hover {
+            background-color: rgba(102, 126, 234, 0.5);
+            transform: scale(1.05);
+        }
+        
+        h1 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+        
+        .note-box {
+            border: 3px solid;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            background-color: rgba(30, 30, 50, 0.9);
+            border-color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="btn btn-back btn-lg" onclick="window.location.href='index.html'">← Volver al Menu</button>
+        
+        <h1 class="text-center display-4">⌨️💻 Comandos de Teletransporte</h1>
+
+        <div class="note-box">
+            <strong>ℹ️ Instrucciones:</strong> Haz clic en el comando para copiarlo y usarlo en el juego.
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #f0f0f0; color: #333;">Lana Blanca</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Filo Pétreo Erosionado</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 794 86 -69</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Vendaval Embotellado</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 677 45 -208</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ff8c00; color: #fff;">Lana Naranja</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Panal Infestado</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1557 111 -247</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Bamboo Cortante</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1500 119 -312</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Madera Arqueada</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1547 63 -430</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Cuerda Pegajosa</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1493 132 -462</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #9b59d0; color: #fff;">Lana Morada</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Restos Metálicos Resplandecientes</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1813 69 -57</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Punta Metálica</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1906 41 -31</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Tela Resistente a Cortes</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 2000 38 -105</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Mineral Mucoso</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 2049 118 -129</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ff00ff; color: #fff;">Lana Magenta</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Mucosidad Rebotante</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1487 186 270</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Mango Sacro</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1533 103 545</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Bicarbonato de Sodio</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1533 173 779</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #87ceeb; color: #333;">Lana Azul Cielo</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Minimundo Colapsado</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1771 36 778</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Palo Largo de Madera Ligera</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1819 73 900</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Madera Maldita</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1894 57 857</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Hojas Gemelas</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1788 63 830</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ffff00; color: #333;">Lana Amarilla</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Agua Purificadora</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1437 109 1111</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Madera Inflamable</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1372 112 1198</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Lingote Ingrávido</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1570 147 1313</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Hongo Explosivo</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1416 158 1208</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #32cd32; color: #fff;">Lana Verde Lima</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Acero Valyrio</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1216 101 982</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Ballesta Inyectora Descargada</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1255 152 803</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Cargador Polimórfico</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1159 106 930</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Punteras Deslumbradas</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1164 148 905</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ffb6c1; color: #333;">Lana Rosa</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Cristal Devorador de Almas</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1029 86 1360</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Corazón Tiránico</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1156 66 1348</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #808080; color: #fff;">Lana Gris</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Níscalo Electrificado</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 853 115 1791</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Hacha Decapitadora Malgastada</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 867 25 1723</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Hábitos de Celador de Tiempo</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 778 49 1709</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #d3d3d3; color: #333;">Lana Gris Claro</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Super Conductor</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 341 68 1275</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Chispa de Esperanza</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 386 54 1332</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Amatista Silenciosa</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 383 78 1467</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Armadura Destrozada de Aheris</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 221 68 1209</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Azada Segadora Rauda</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 255 108 1158</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #00ffff; color: #333;">Lana Cyan</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Cosecha Espectral</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -637 72 1333</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Circón Resonante</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -734 71 1391</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Filo de Doblegacion</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -803 65 1531</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Pluma de Dragón del Trueno</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -868 68 1340</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Núcleo Angular Sombrío</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -930 66 1412</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Filacteria de Tacheoros</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -700 68 1294</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Cadena Extensible</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -675 106 1214</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #8b4513; color: #fff;">Lana Marrón</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Garfio Afilado Estable</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1423 59 -1609</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Anima</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1538 141 -1846</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Legendario Arco de Khalamed</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1434 100 -1815</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Egida Olvidada con el Tiempo</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1428 131 -1951</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Pico Amigable</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1572 110 -1943</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #0000ff; color: #fff;">Lana Azul</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Rosa de Espinas Sombrías</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -31 68 3256</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Escama Helada</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -339 59 3078</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Metal Etelino</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -127 71 3398</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Esquirla Geométrica Arcana</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -192 34 3454</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Esquirla Profana Thar</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -175 113 3431</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Polea de Torsión Firme</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -257 110 3421</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #008000; color: #fff;">Lana Verde</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Arbalesta de Lluvias</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -3356 107 1412</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Tallo Perdido</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -3584 73 1412</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Fragmento de Calabaza</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -3428 111 1320</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Cadenas Inquebrantables</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -3508 110 1296</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Punta de Mythril</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -3563 162 1425</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Armadura Hueca</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -3715 100 1423</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Roca Erosionada por Batalla</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -3526 85 1270</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #ff0000; color: #fff;">Lana Roja</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Granito Estigio</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1505 11 1721</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Llama Apocalíptica</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1489 28 1846</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Rocio Equinoccial</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1409 22 1905</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Cuchilla Implacable</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1401 118 1995</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Ojo de Aphira</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1505 162 2110</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Restos de Drathira</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p -1526 71 1794</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card command-card">
+                    <div class="card-body">
+                        <span class="wool-badge" style="background-color: #6c757d; color: #fff;">Otros</span>
+                        <ul class="tp-list">
+                            <li>
+                                <span class="item-name">Insignia de Contrabando Oxidada</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 1480 104 -85</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Mineral del Terror</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 773 64 1043</span>
+                            </li>
+                            <li>
+                                <span class="item-name">Ingrediente Omega</span>
+                                <span class="tp-command" onclick="copyCommand(this)">/tp @p 903 90 -51</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 10px 0; margin-top: 50px; border-top: 2px solid rgba(102, 126, 234, 0.3);">
+        <p style="margin: 0; opacity: 0.8; font-size: 0.85rem;">© Cristian Aros 2025</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function copyCommand(element) {
+            const command = element.textContent;
+            navigator.clipboard.writeText(command).then(() => {
+                const originalText = element.textContent;
+                const originalBg = element.style.backgroundColor;
+                element.textContent = '✓ Copiado!';
+                element.style.backgroundColor = '#28a745';
+                
+                setTimeout(() => {
+                    element.textContent = originalText;
+                    element.style.backgroundColor = originalBg;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
