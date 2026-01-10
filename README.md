@@ -2,7 +2,7 @@
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-success)](https://cristianaros.github.io/final-paradox-CTM-1.16.5-pageweb)
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.16.5-green)](https://www.minecraft.net/)
-[![License](https://img.shields.io/badge/License-MIT-blue. svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 > Página web temática del modpack **Final Paradox** para Minecraft Java Edition 1.16.5
 
