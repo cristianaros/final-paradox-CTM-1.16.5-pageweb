@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualización 1.1.15 - Final Paradox</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Cascadia Code', 'Courier New', monospace;
+        }
+        
+        h1, h2, h3, h4, .card-header {
+            font-family: 'Minecraft', sans-serif !important;
+        }
+        
+        body {
+            min-height: 100vh;
+            padding-bottom: 50px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 100%);
+            color: #e0e0e0;
+        }
+        
+        .container {
+            padding-top: 30px;
+        }
+        
+        .btn-back {
+            margin-bottom: 20px;
+            background-color: #2d3748;
+            border-color: #667eea;
+            color: #f7fafc;
+        }
+
+        .btn-back:hover {
+            background-color: #4a5568;
+            border-color: #764ba2;
+            color: #fff;
+        }
+        
+        .content-card {
+            margin-bottom: 30px;
+            border: 2px solid;
+            background-color: rgba(30, 30, 50, 0.95);
+            border-color: #4a5568;
+            color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: rgba(102, 126, 234, 0.2);
+            border-bottom: 2px solid #4a5568;
+            padding: 15px 25px;
+            font-size: 1.5rem;
+        }
+        
+        .card-body {
+            padding: 25px;
+        }
+
+        .download-btn {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .path-box {
+            background-color: #0f0f23;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            border: 1px solid #4a5568;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+
+        .changelog-list li {
+            margin-bottom: 8px;
+        }
+
+        .command-box {
+            background-color: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            border: 1px solid #004400;
+            text-align: center;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        hr {
+            border-color: #4a5568;
+            margin: 30px 0;
+        }
+
+        .text-accent {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="btn btn-back">← Volver al Menú</a>
+        
+        <div class="text-center mb-5">
+            <h1 class="display-4">Noticias y Actualizaciones</h1>
+            <p class="lead text-light">Final Paradox: Nightmare Awakening v1.1.15</p>
+        </div>
+
+        <!-- Descargas -->
+        <div class="content-card">
+            <div class="card-header">
+                📥 Descargas
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h4 class="text-center mb-3">Versión Completa</h4>
+                        <p>Final Paradox: Nightmare Awakening v1.1.15 para Minecraft: Java Edition 1.16.5.</p>
+                        <p class="text-warning small"><i class="bi bi-info-circle"></i> Elimina errores comunes y pule la experiencia.</p>
+                        <a href="#" class="btn btn-primary download-btn">Descargar Mapa v1.1.15</a>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <h4 class="text-center mb-3">Fix Inyectado</h4>
+                        <p>Si ya has comenzado a jugar y no quieres perder tu progreso.</p>
+                        <p class="text-info small"><i class="bi bi-info-circle"></i> Sustituye los datapacks sin borrar tu mundo.</p>
+                        <a href="#" class="btn btn-success download-btn">Descargar Fix Inyectado</a>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h5>🛠️ Cómo instalar el Fix Inyectado</h5>
+                    <p>Debes navegar hasta la carpeta <code>datapacks</code> de tu mundo guardado y sustituir el contenido.</p>
+                    <p>Ruta en Windows:</p>
+                    <div class="path-box">
+                        C:\Users\USUARIO\AppData\Roaming\.minecraft\saves\PARTIDA\datapacks
+                    </div>
+                    <p class="small text-muted">Sustituye «USUARIO» y «PARTIDA» por los nombres correspondientes. Puedes usar <code>Win + R</code> y escribir <code>AppData</code>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Changelogs -->
+        <div class="content-card">
+            <div class="card-header">
+                📝 Registros de Cambios
+            </div>
+            <div class="card-body">
+                <h3 class="text-accent">Versión 1.1.15</h3>
+                <ul class="changelog-list">
+                    <li>Se corrige un error que permitía esquivar el grito de la Reina de la Colmena al alejarse mucho.</li>
+                    <li>Se modifica la hitbox de la mordida de Maraw'Thar.</li>
+                    <li>Se desbloquean los teletransportes de Horror's Zenith al usar el comando de skip.</li>
+                    <li>Se corrige la hora del día al usar el comando de skip.</li>
+                    <li>Se corrige un error que impedía cambiar los talentos de Koros tras salir del juego al usar el comando de skip.</li>
+                    <li>Se corrigen varios errores de traducción.</li>
+                </ul>
+
+                <hr>
+
+                <h3 class="text-accent">Versión 1.1.14</h3>
+                <ul class="changelog-list">
+                    <li>Se corrige un error crítico que bloqueaba al jugador en la misión secreta.</li>
+                    <li>Se corrige un error que impedía dispararle flechas al Conquistador durante juicio final.</li>
+                    <li>Se separa un diálogo del jefe final para evitar que el jugador clique por error la opción de abandonar la batalla.</li>
+                    <li>Se separa el botón para empezar la pelea con el jefe final para evitar que el jugador clique otras opciones por error.</li>
+                    <li>Se elimina la música durante la invasión al nexo.</li>
+                    <li>Se añade un efecto de partículas al atril del Altar de los Héroes Caídos.</li>
+                    <li>Se modifica la descripción del Guantelete de Átacrom para aclarar una duda.</li>
+                    <li>Se modifica la animación de bloqueo del Guantelete de Átacrom para que gire con la cámara del jugador.</li>
+                    <li>Se corrige la textura errónea de las Grebas de oro.</li>
+                    <li>Se añade el español a las variantes nacionales que faltan en el resource pack.</li>
+                    <li>Se corrigen varios errores de traducción.</li>
+                    <li>Se añade un comando para saltar a la misión secreta final.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Skip Command -->
+        <div class="content-card">
+            <div class="card-header">
+                ⏩ Comando de Skip (Endgame)
+            </div>
+            <div class="card-body">
+                <p>Ya está disponible el comando que te permite saltar el mapa y te deja preparado para comenzar a disfrutar el endgame introducido por Final Paradox: Nightmare Awakening.</p>
+                
+                <div class="command-box" onclick="navigator.clipboard.writeText('/function luisb1202:skip_to_dlc'); alert('Comando copiado!')">
+                    /function luisb1202:skip_to_dlc
+                </div>
+                <p class="text-center small text-muted">(Haz clic para copiar)</p>
+
+                <h5>¿Qué hace este comando?</h5>
+                <ul>
+                    <li>Te teletransporta al santuario como si hubieses terminado el mapa.</li>
+                    <li>Te entrega un montón de objetos de endgame para equiparte.</li>
+                    <li>Desbloquea todos los rasgos de Koros.</li>
+                    <li>Desbloquea todas las mejoras de vida de Átacrom.</li>
+                    <li>Te permite hablar con Mr. Erio para comenzar la misión secreta.</li>
+                </ul>
+                <div class="alert alert-warning">
+                    <strong>⚠️ Advertencia:</strong> Los ítems especiales son únicos. No equipes dos veces el mismo objeto único en diferentes jugadores para evitar errores.
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 mb-5 opacity-75">
+            <p>¡Nos vemos en RichMaps próximamente con más noticias!</p>
+        </div>
+    </div>
+
+    <!-- Footer copied from index.html -->
+    <footer style="text-align: center; padding: 10px 0; margin-top: 50px; border-top: 2px solid rgba(102, 126, 234, 0.3);">
+        <p style="margin: 0; opacity: 0.8; font-size: 0.85rem;">
+            © Cristian Aros 2025 | 
+            <a href="https://github.com/cristianaros" target="_blank" style="color: #667eea; text-decoration: none; margin-left: 10px;">
+                GitHub
+            </a>
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
